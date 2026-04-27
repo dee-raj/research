@@ -1,9 +1,9 @@
 MODEL_CONFIG = {
     "model_name": "google/flan-t5-base",
     "do_sample": False,
-    "temperature": 0.7,
-    "top_p": 0.9,
-    "top_k": 40,
+    "temperature": 0.0,
+    "top_p": 0.95,
+    "top_k": 50,
     "max_new_tokens": 512,
     "num_return_sequences": 1,
     "repetition_penalty": 1.0,
@@ -17,6 +17,7 @@ EMBEDDING_CONFIG = {
 BERTSCORE_CONFIG = {
     "model_name": "microsoft/deberta-v3-small",
     "lang": "en",
+    "enabled": False,
 }
 
 PERTURBATION_CONFIG = {

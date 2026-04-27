@@ -8,6 +8,9 @@ from typing import List, Dict, Optional
 
 os.environ["TRANSFORMERS_VERBOSITY"] = "error"
 os.environ["TOKENIZERS_PARALLELISM"] = "false"
+os.environ["HF_HUB_DISABLE_PROGRESS_BARS"] = "1"
+os.environ["HF_HUB_DISABLE_SYMLINKS"] = "1"
+os.environ["HF_HUB_DISABLE_DOWNLOAD_PROGRESS"] = "1"
 warnings.filterwarnings("ignore")
 
 from config import MODEL_CONFIG, PERTURBATION_CONFIG, EMBEDDING_CONFIG

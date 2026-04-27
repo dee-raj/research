@@ -41,10 +41,12 @@ class Evaluator:
 
             self._bertscorer = BERTScorer(model_type=self.bertscore_model, lang="en")
             return True
-        except ImportError:
+        except Exception as e:
             print(
-                "Warning: BERTScore not available. Install with: pip install bert-score"
+                f"Warning: BERTScore not available ({type(e).__name__}). "
+                f"Continuing without BERTScore. Install sentencepiece if needed."
             )
+            self._bertscorer = None
             return False
 
     def compute_bleu(self, reference: str, hypothesis: str) -> float:

@@ -1,12 +1,12 @@
 bleu,rouge-1,rouge-2,rouge-l,chrf,cosine_similarity,edit_distance,variant_type,prompt,response
 0.5623413251903491,1.0,1.0,1.0,1.0,1.0,1.0,original,Explain what machine learning is to a five year old,a computer program
-0.09069748827745895,0.4,0.0,0.4,0.0,0.21388769149780273,0.2777777777777778,lexical_synonym,Explain what machine learnedness is to a quintuplet year old,a phenotype
+0.08034284189446518,0.28571428571428575,0.0,0.28571428571428575,0.0,0.20785129070281982,0.2777777777777778,lexical_synonym,explicate what machine learning is to vitamin_a five year old,a five year old
 0.5623413251903491,1.0,1.0,1.0,1.0,1.0,1.0,lexical_contraction,Explain what machine learning is to a five year old,a computer program
-0.11362193664674995,0.3333333333333333,0.0,0.3333333333333333,0.0,0.29988521337509155,0.2777777777777778,lexical_typo,Explain wuat machine learning is to a fuve year old,a year old
-0.5623413251903491,1.0,1.0,1.0,1.0,1.0,1.0,lexical_dropout,Explain what machine learning is to a year old,a computer program
-0.19180183554164504,0.8,0.6666666666666666,0.8,0.41666666666666674,0.7348239421844482,0.5555555555555556,syntactic_reorder,Explain is year machine learning what to a five old,a computer
+0.5623413251903491,1.0,1.0,1.0,1.0,1.0,1.0,lexical_typo,Explain what machine learning is to a five year old,a computer program
+0.5623413251903491,1.0,1.0,1.0,1.0,1.0,1.0,lexical_dropout,Explain what machine learning is to a five year old,a computer program
+0.5623413251903491,1.0,1.0,1.0,1.0,1.0,1.0,syntactic_reorder,Explain what machine learning is to a five year old,a computer program
 0.5623413251903491,1.0,1.0,1.0,1.0,1.0,1.0,syntactic_passive_active,Explain what machine learning is to a five year old,a computer program
 0.5623413251903491,1.0,1.0,1.0,1.0,1.0,1.0,syntactic_question,Explain what machine learning is to a five year old?,a computer program
-0.09069748827745895,0.4,0.0,0.4,0.0,0.26155611872673035,0.16666666666666663,semantic_paraphrase,machine learning is to year old a five Explain what,a five
+0.11362193664674995,0.3333333333333333,0.0,0.3333333333333333,0.0,0.29988521337509155,0.2777777777777778,semantic_paraphrase,Explain what a five machine learning is to year old,a year old
 0.017033186037639283,0.14285714285714288,0.0,0.14285714285714288,0.0,0.2858773469924927,0.1607142857142857,semantic_negation,Explain not what machine learning is to a five year old,Explain not what machine learning is to a five year old.
 0.5623413251903491,1.0,1.0,1.0,1.0,1.0,1.0,semantic_antonym,Explain what machine learning is to a five year old,a computer program

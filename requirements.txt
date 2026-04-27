@@ -10,5 +10,4 @@ streamlit>=1.25.0
 torchvision
 python-Levenshtein>=0.21.0
 scipy>=1.10.0
-bert-score>=0.3.0
-chrF-norm>=2.0.0
+sentencepiece>=0.1.99
