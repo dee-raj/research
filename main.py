@@ -6,11 +6,16 @@ import matplotlib.pyplot as plt
 import numpy as np
 from typing import List, Dict, Optional
 
-os.environ["TRANSFORMERS_VERBOSITY"] = "error"
-os.environ["TOKENIZERS_PARALLELISM"] = "false"
-os.environ["HF_HUB_DISABLE_PROGRESS_BARS"] = "1"
-os.environ["HF_HUB_DISABLE_SYMLINKS"] = "1"
-os.environ["HF_HUB_DISABLE_DOWNLOAD_PROGRESS"] = "1"
+try:
+    from dotenv import load_dotenv
+
+    load_dotenv()
+except ImportError:
+    pass
+
+os.environ.setdefault("TRANSFORMERS_VERBOSITY", "error")
+os.environ.setdefault("TOKENIZERS_PARALLELISM", "false")
+os.environ.setdefault("HF_HUB_DISABLE_PROGRESS_BARS", "1")
 warnings.filterwarnings("ignore")
 
 from config import MODEL_CONFIG, PERTURBATION_CONFIG, EMBEDDING_CONFIG
@@ -65,9 +70,7 @@ def create_visualizations(
                 else (
                     "#3498db"
                     if "lexical" in v
-                    else "#e74c3c"
-                    if "syntactic" in v
-                    else "#9b59b6"
+                    else "#e74c3c" if "syntactic" in v else "#9b59b6"
                 )
             )
             for v in variant_types

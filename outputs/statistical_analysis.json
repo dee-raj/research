@@ -1,58 +1,58 @@
 {
   "bleu": {
     "original_value": 0.5623413251903491,
-    "variant_mean": 0.41473872409112983,
-    "variant_std": 0.22653196588298805,
-    "mean_diff_from_original": 0.1476026010992193,
-    "stability_score": 0.8523973989007807,
-    "coefficient_of_variation": 0.5462040381674429
+    "variant_mean": 0.3787202397645587,
+    "variant_std": 0.22831785923109776,
+    "mean_diff_from_original": 0.1836210854257903,
+    "stability_score": 0.8163789145742097,
+    "coefficient_of_variation": 0.6028668004990636
   },
   "rouge-1": {
     "original_value": 1.0,
-    "variant_mean": 0.7761904761904762,
-    "variant_std": 0.34473691043310983,
-    "mean_diff_from_original": 0.22380952380952382,
-    "stability_score": 0.7761904761904762,
-    "coefficient_of_variation": 0.44413957785860775
+    "variant_mean": 0.7676190476190476,
+    "variant_std": 0.32235527786910523,
+    "mean_diff_from_original": 0.2323809523809524,
+    "stability_score": 0.7676190476190476,
+    "coefficient_of_variation": 0.41994173915950433
   },
   "rouge-2": {
     "original_value": 1.0,
-    "variant_mean": 0.7,
-    "variant_std": 0.45825756949558394,
-    "mean_diff_from_original": 0.3,
-    "stability_score": 0.7,
-    "coefficient_of_variation": 0.6546536707079771
+    "variant_mean": 0.6666666666666666,
+    "variant_std": 0.4472135954999579,
+    "mean_diff_from_original": 0.33333333333333337,
+    "stability_score": 0.6666666666666666,
+    "coefficient_of_variation": 0.6708203932499369
   },
   "rouge-l": {
     "original_value": 1.0,
-    "variant_mean": 0.7761904761904762,
-    "variant_std": 0.34473691043310983,
-    "mean_diff_from_original": 0.22380952380952382,
-    "stability_score": 0.7761904761904762,
-    "coefficient_of_variation": 0.44413957785860775
+    "variant_mean": 0.7676190476190476,
+    "variant_std": 0.32235527786910523,
+    "mean_diff_from_original": 0.2323809523809524,
+    "stability_score": 0.7676190476190476,
+    "coefficient_of_variation": 0.41994173915950433
   },
   "chrf": {
     "original_value": 1.0,
-    "variant_mean": 0.7,
-    "variant_std": 0.45825756949558394,
-    "mean_diff_from_original": 0.3,
-    "stability_score": 0.7,
-    "coefficient_of_variation": 0.6546536707079771
+    "variant_mean": 0.6416666666666667,
+    "variant_std": 0.45345892868042637,
+    "mean_diff_from_original": 0.3583333333333333,
+    "stability_score": 0.6416666666666667,
+    "coefficient_of_variation": 0.7066892395019632
   },
   "cosine_similarity": {
     "original_value": 1.0,
-    "variant_mean": 0.7793613851070404,
-    "variant_std": 0.3377598957560937,
-    "mean_diff_from_original": 0.2206386148929596,
-    "stability_score": 0.7793613851070404,
-    "coefficient_of_variation": 0.4333803319107278
+    "variant_mean": 0.7665747076272964,
+    "variant_std": 0.3117645126905132,
+    "mean_diff_from_original": 0.23342529237270354,
+    "stability_score": 0.7665747076272964,
+    "coefficient_of_variation": 0.406698146427877
   },
   "edit_distance": {
     "original_value": 1.0,
-    "variant_mean": 0.771626984126984,
-    "variant_std": 0.35015254432288845,
-    "mean_diff_from_original": 0.22837301587301587,
-    "stability_score": 0.7716269841269842,
-    "coefficient_of_variation": 0.4537847321644016
+    "variant_mean": 0.7160714285714286,
+    "variant_std": 0.36133828760273873,
+    "mean_diff_from_original": 0.2839285714285714,
+    "stability_score": 0.7160714285714286,
+    "coefficient_of_variation": 0.5046120724626775
   }
 }

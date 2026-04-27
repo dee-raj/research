@@ -22,6 +22,27 @@ This project implements the empirical study methodology from the research paper 
 pip install -r requirements.txt
 ```
 
+### Environment Setup (Optional but Recommended)
+
+This project supports `.env` files for storing sensitive configuration like HuggingFace tokens.
+
+1. **Copy the example file:**
+```bash
+copy .env.example .env
+```
+
+2. **Edit `.env` and add your HuggingFace token:**
+```
+HF_TOKEN=your_huggingface_token_here
+```
+
+3. **Get a token from:** https://huggingface.co/settings/tokens
+
+Having a token enables:
+- Higher download rates from HuggingFace
+- Access to gated models
+- Faster model loading
+
 ### Required NLTK Data
 ```python
 import nltk
