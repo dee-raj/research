@@ -1,0 +1,34 @@
+{
+    "code_generation": [
+        {
+            "id": "code_01",
+            "prompt": "Write a Python function to find the factorial of a number",
+            "difficulty": "easy",
+            "domain": "algorithms"
+        },
+        {
+            "id": "code_02",
+            "prompt": "Write a Python function to check if a string is a palindrome",
+            "difficulty": "easy",
+            "domain": "strings"
+        },
+        {
+            "id": "code_03",
+            "prompt": "Write a Python function to sort a list using bubble sort",
+            "difficulty": "medium",
+            "domain": "sorting"
+        },
+        {
+            "id": "code_04",
+            "prompt": "Write a Python function to calculate the Fibonacci sequence",
+            "difficulty": "easy",
+            "domain": "algorithms"
+        },
+        {
+            "id": "code_05",
+            "prompt": "Write a Python function to reverse a linked list",
+            "difficulty": "hard",
+            "domain": "data_structures"
+        }
+    ]
+}

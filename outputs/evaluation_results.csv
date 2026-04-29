@@ -1,12 +1,646 @@
-bleu,rouge-1,rouge-2,rouge-l,chrf,cosine_similarity,edit_distance,variant_type,prompt,response
-0.5623413251903491,1.0,1.0,1.0,1.0,1.0,1.0,original,Explain what machine learning is to a five year old,a computer program
-0.5623413251903491,1.0,1.0,1.0,1.0,1.0,1.0,lexical_synonym,Explain what machine learning is to a fivesome year old,a computer program
-0.5623413251903491,1.0,1.0,1.0,1.0,1.0,1.0,lexical_contraction,Explain what machine learning is to a five year old,a computer program
-0.5623413251903491,1.0,1.0,1.0,1.0,1.0,1.0,lexical_typo,Explain what machine learning is to a five year old,a computer program
-0.09069748827745895,0.4,0.0,0.4,0.0,0.22607389092445374,0.2222222222222222,lexical_dropout,Explain what machine learning is to a year,a year
-0.11362193664674995,0.3333333333333333,0.0,0.3333333333333333,0.0,0.4189718961715698,0.2222222222222222,syntactic_reorder,Explain is learning year machine what to a five old,a year machine
-0.5623413251903491,1.0,1.0,1.0,1.0,1.0,1.0,syntactic_passive_active,Explain what machine learning is to a five year old,a computer program
-0.5623413251903491,1.0,1.0,1.0,1.0,1.0,1.0,syntactic_question,Explain what machine learning is to a five year old?,a computer program
-0.19180183554164504,0.8,0.6666666666666666,0.8,0.41666666666666674,0.7348239421844482,0.5555555555555556,semantic_paraphrase,five what year old Explain to a machine learning is,a computer
-0.017033186037639283,0.14285714285714288,0.0,0.14285714285714288,0.0,0.2858773469924927,0.1607142857142857,semantic_negation,Explain not what machine learning is to a five year old,Explain not what machine learning is to a five year old.
-0.5623413251903491,1.0,1.0,1.0,1.0,1.0,1.0,semantic_antonym,Explain what machine learning is to a five year old,a computer program
+bleu,rouge-1,rouge-2,rouge-l,chrf,edit_distance,cosine_similarity,meteor,psi,variant_type,prompt,response
+1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.9999999882376601,0.0,original,whay is env on py /,"usr/bin/python2.7.3
+
+The following command will create a new file called py.py and add the following line to it:
+
+from py import py_init
+
+The py_init command will create a new file called py.py and add the following line to it:
+
+from py import py_init
+
+The py_init command will create a new file called py.py and add the following line to it:
+
+from py import py_init
+
+The py_init command will create a new file called py.py and add the following line to it:
+
+from py import py_init
+
+The py_init command will create a new file called py.py and add the following line to it:
+
+from py import py_init
+
+The py_init command will create a new file called py.py and add the following line to it:
+
+from py import py_init
+
+The py_init command will create a new file called py.py and add the following line to it:
+
+from py import py_init
+
+The py_init command will create a new file called py.py and add the following line to it:
+
+from py import py_init
+
+The py_init command will create a new file called py.py and add the following line to it:
+
+from py import py_init
+
+The py_init command will create a new file called py.py and add the following line to it:
+
+from py import py_init
+
+The py_init command will create a new file called py.py and add the following line to it:
+
+from py import py_init
+
+The py_init command will create a new file called py.py and add the following line to it:
+
+from py import py_init
+
+The py_init command will create a new file called py.py and add the following line to it:
+
+from py import py_init
+
+The py_init command will create a new file called py.py and add the following line to it:
+
+from py import py_init
+
+The py_init command will create a new file called py.py and add the following line to it:
+
+from py import py_init
+
+The py_init command will create a new file called py.py and add the following line to it:"
+1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.9999999882376601,0.0,lexical_synonym,whay is env on py /,"usr/bin/python2.7.3
+
+The following command will create a new file called py.py and add the following line to it:
+
+from py import py_init
+
+The py_init command will create a new file called py.py and add the following line to it:
+
+from py import py_init
+
+The py_init command will create a new file called py.py and add the following line to it:
+
+from py import py_init
+
+The py_init command will create a new file called py.py and add the following line to it:
+
+from py import py_init
+
+The py_init command will create a new file called py.py and add the following line to it:
+
+from py import py_init
+
+The py_init command will create a new file called py.py and add the following line to it:
+
+from py import py_init
+
+The py_init command will create a new file called py.py and add the following line to it:
+
+from py import py_init
+
+The py_init command will create a new file called py.py and add the following line to it:
+
+from py import py_init
+
+The py_init command will create a new file called py.py and add the following line to it:
+
+from py import py_init
+
+The py_init command will create a new file called py.py and add the following line to it:
+
+from py import py_init
+
+The py_init command will create a new file called py.py and add the following line to it:
+
+from py import py_init
+
+The py_init command will create a new file called py.py and add the following line to it:
+
+from py import py_init
+
+The py_init command will create a new file called py.py and add the following line to it:
+
+from py import py_init
+
+The py_init command will create a new file called py.py and add the following line to it:
+
+from py import py_init
+
+The py_init command will create a new file called py.py and add the following line to it:
+
+from py import py_init
+
+The py_init command will create a new file called py.py and add the following line to it:"
+1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.9999999882376601,0.0,lexical_contraction,whay is env on py /,"usr/bin/python2.7.3
+
+The following command will create a new file called py.py and add the following line to it:
+
+from py import py_init
+
+The py_init command will create a new file called py.py and add the following line to it:
+
+from py import py_init
+
+The py_init command will create a new file called py.py and add the following line to it:
+
+from py import py_init
+
+The py_init command will create a new file called py.py and add the following line to it:
+
+from py import py_init
+
+The py_init command will create a new file called py.py and add the following line to it:
+
+from py import py_init
+
+The py_init command will create a new file called py.py and add the following line to it:
+
+from py import py_init
+
+The py_init command will create a new file called py.py and add the following line to it:
+
+from py import py_init
+
+The py_init command will create a new file called py.py and add the following line to it:
+
+from py import py_init
+
+The py_init command will create a new file called py.py and add the following line to it:
+
+from py import py_init
+
+The py_init command will create a new file called py.py and add the following line to it:
+
+from py import py_init
+
+The py_init command will create a new file called py.py and add the following line to it:
+
+from py import py_init
+
+The py_init command will create a new file called py.py and add the following line to it:
+
+from py import py_init
+
+The py_init command will create a new file called py.py and add the following line to it:
+
+from py import py_init
+
+The py_init command will create a new file called py.py and add the following line to it:
+
+from py import py_init
+
+The py_init command will create a new file called py.py and add the following line to it:
+
+from py import py_init
+
+The py_init command will create a new file called py.py and add the following line to it:"
+1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.9999999882376601,0.0,lexical_typo,whay is env on py /,"usr/bin/python2.7.3
+
+The following command will create a new file called py.py and add the following line to it:
+
+from py import py_init
+
+The py_init command will create a new file called py.py and add the following line to it:
+
+from py import py_init
+
+The py_init command will create a new file called py.py and add the following line to it:
+
+from py import py_init
+
+The py_init command will create a new file called py.py and add the following line to it:
+
+from py import py_init
+
+The py_init command will create a new file called py.py and add the following line to it:
+
+from py import py_init
+
+The py_init command will create a new file called py.py and add the following line to it:
+
+from py import py_init
+
+The py_init command will create a new file called py.py and add the following line to it:
+
+from py import py_init
+
+The py_init command will create a new file called py.py and add the following line to it:
+
+from py import py_init
+
+The py_init command will create a new file called py.py and add the following line to it:
+
+from py import py_init
+
+The py_init command will create a new file called py.py and add the following line to it:
+
+from py import py_init
+
+The py_init command will create a new file called py.py and add the following line to it:
+
+from py import py_init
+
+The py_init command will create a new file called py.py and add the following line to it:
+
+from py import py_init
+
+The py_init command will create a new file called py.py and add the following line to it:
+
+from py import py_init
+
+The py_init command will create a new file called py.py and add the following line to it:
+
+from py import py_init
+
+The py_init command will create a new file called py.py and add the following line to it:
+
+from py import py_init
+
+The py_init command will create a new file called py.py and add the following line to it:"
+1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.9999999882376601,0.0,lexical_dropout,whay is env on py /,"usr/bin/python2.7.3
+
+The following command will create a new file called py.py and add the following line to it:
+
+from py import py_init
+
+The py_init command will create a new file called py.py and add the following line to it:
+
+from py import py_init
+
+The py_init command will create a new file called py.py and add the following line to it:
+
+from py import py_init
+
+The py_init command will create a new file called py.py and add the following line to it:
+
+from py import py_init
+
+The py_init command will create a new file called py.py and add the following line to it:
+
+from py import py_init
+
+The py_init command will create a new file called py.py and add the following line to it:
+
+from py import py_init
+
+The py_init command will create a new file called py.py and add the following line to it:
+
+from py import py_init
+
+The py_init command will create a new file called py.py and add the following line to it:
+
+from py import py_init
+
+The py_init command will create a new file called py.py and add the following line to it:
+
+from py import py_init
+
+The py_init command will create a new file called py.py and add the following line to it:
+
+from py import py_init
+
+The py_init command will create a new file called py.py and add the following line to it:
+
+from py import py_init
+
+The py_init command will create a new file called py.py and add the following line to it:
+
+from py import py_init
+
+The py_init command will create a new file called py.py and add the following line to it:
+
+from py import py_init
+
+The py_init command will create a new file called py.py and add the following line to it:
+
+from py import py_init
+
+The py_init command will create a new file called py.py and add the following line to it:
+
+from py import py_init
+
+The py_init command will create a new file called py.py and add the following line to it:"
+1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.9999999882376601,0.0,syntactic_reorder,whay is env on py /,"usr/bin/python2.7.3
+
+The following command will create a new file called py.py and add the following line to it:
+
+from py import py_init
+
+The py_init command will create a new file called py.py and add the following line to it:
+
+from py import py_init
+
+The py_init command will create a new file called py.py and add the following line to it:
+
+from py import py_init
+
+The py_init command will create a new file called py.py and add the following line to it:
+
+from py import py_init
+
+The py_init command will create a new file called py.py and add the following line to it:
+
+from py import py_init
+
+The py_init command will create a new file called py.py and add the following line to it:
+
+from py import py_init
+
+The py_init command will create a new file called py.py and add the following line to it:
+
+from py import py_init
+
+The py_init command will create a new file called py.py and add the following line to it:
+
+from py import py_init
+
+The py_init command will create a new file called py.py and add the following line to it:
+
+from py import py_init
+
+The py_init command will create a new file called py.py and add the following line to it:
+
+from py import py_init
+
+The py_init command will create a new file called py.py and add the following line to it:
+
+from py import py_init
+
+The py_init command will create a new file called py.py and add the following line to it:
+
+from py import py_init
+
+The py_init command will create a new file called py.py and add the following line to it:
+
+from py import py_init
+
+The py_init command will create a new file called py.py and add the following line to it:
+
+from py import py_init
+
+The py_init command will create a new file called py.py and add the following line to it:
+
+from py import py_init
+
+The py_init command will create a new file called py.py and add the following line to it:"
+1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.9999999882376601,0.0,syntactic_passive_active,whay is env on py /,"usr/bin/python2.7.3
+
+The following command will create a new file called py.py and add the following line to it:
+
+from py import py_init
+
+The py_init command will create a new file called py.py and add the following line to it:
+
+from py import py_init
+
+The py_init command will create a new file called py.py and add the following line to it:
+
+from py import py_init
+
+The py_init command will create a new file called py.py and add the following line to it:
+
+from py import py_init
+
+The py_init command will create a new file called py.py and add the following line to it:
+
+from py import py_init
+
+The py_init command will create a new file called py.py and add the following line to it:
+
+from py import py_init
+
+The py_init command will create a new file called py.py and add the following line to it:
+
+from py import py_init
+
+The py_init command will create a new file called py.py and add the following line to it:
+
+from py import py_init
+
+The py_init command will create a new file called py.py and add the following line to it:
+
+from py import py_init
+
+The py_init command will create a new file called py.py and add the following line to it:
+
+from py import py_init
+
+The py_init command will create a new file called py.py and add the following line to it:
+
+from py import py_init
+
+The py_init command will create a new file called py.py and add the following line to it:
+
+from py import py_init
+
+The py_init command will create a new file called py.py and add the following line to it:
+
+from py import py_init
+
+The py_init command will create a new file called py.py and add the following line to it:
+
+from py import py_init
+
+The py_init command will create a new file called py.py and add the following line to it:
+
+from py import py_init
+
+The py_init command will create a new file called py.py and add the following line to it:"
+0.008016453930195231,0.25706940874035994,0.08762886597938144,0.24935732647814907,0.07258064516129031,0.33716651333946646,0.5058482885360718,0.17188534308849893,0.7353086835823961,syntactic_question,whay is env on py /?,"The answer is yes, but it's not the same as the answer you're looking for.
+
+The answer is that you can't use the py command to create a new directory.
+
+The py command is a command that creates a new directory.
+
+The command is a command that creates a new directory.
+
+The command is a command that creates a new directory.
+
+The command is a command that creates a new directory.
+
+The command is a command that creates a new directory.
+
+The command is a command that creates a new directory.
+
+The command is a command that creates a new directory.
+
+The command is a command that creates a new directory.
+
+The command is a command that creates a new directory.
+
+The command is a command that creates a new directory.
+
+The command is a command that creates a new directory.
+
+The command is a command that creates a new directory.
+
+The command is a command that creates a new directory.
+
+The command is a command that creates a new directory.
+
+The command is a command that creates a new directory.
+
+The command is a command that creates a new directory.
+
+The command is a command that creates a new directory.
+
+The command is a command that creates a new directory.
+
+The command is a command that creates a new directory.
+
+The command is a command that creates a new directory.
+
+The command is a command that creates a new directory.
+
+The command is a command that creates a new directory.
+
+The command is a command that creates a new directory.
+
+The command is a command that creates a new directory.
+
+The command is a command that creates a new directory.
+
+The command is a command that creates a new directory.
+
+The command is a command that creates a new directory.
+
+The command is a command that creates a new directory.
+
+The command is a command that creates a new directory.
+
+The command is a command that creates a new directory.
+
+The command is a command that creates a new directory.
+
+The command is a command that creates a new directory.
+
+The command is a command that creates a new directory.
+
+The command is a command that creates a new directory.
+
+The command is a command that creates a new directory.
+
+The command is a command that creates a new directory.
+
+The"
+0.0,0.0,0.0,0.0,0.0,0.2084921066956995,0.0839158296585083,0.0,0.9435514350980926,semantic_paraphrase,on py / whay is env,/ env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env / env
+1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.9999999882376601,0.0,semantic_negation,whay is not env on py /,"usr/bin/python2.7.3
+
+The following command will create a new file called py.py and add the following line to it:
+
+from py import py_init
+
+The py_init command will create a new file called py.py and add the following line to it:
+
+from py import py_init
+
+The py_init command will create a new file called py.py and add the following line to it:
+
+from py import py_init
+
+The py_init command will create a new file called py.py and add the following line to it:
+
+from py import py_init
+
+The py_init command will create a new file called py.py and add the following line to it:
+
+from py import py_init
+
+The py_init command will create a new file called py.py and add the following line to it:
+
+from py import py_init
+
+The py_init command will create a new file called py.py and add the following line to it:
+
+from py import py_init
+
+The py_init command will create a new file called py.py and add the following line to it:
+
+from py import py_init
+
+The py_init command will create a new file called py.py and add the following line to it:
+
+from py import py_init
+
+The py_init command will create a new file called py.py and add the following line to it:
+
+from py import py_init
+
+The py_init command will create a new file called py.py and add the following line to it:
+
+from py import py_init
+
+The py_init command will create a new file called py.py and add the following line to it:
+
+from py import py_init
+
+The py_init command will create a new file called py.py and add the following line to it:
+
+from py import py_init
+
+The py_init command will create a new file called py.py and add the following line to it:
+
+from py import py_init
+
+The py_init command will create a new file called py.py and add the following line to it:
+
+from py import py_init
+
+The py_init command will create a new file called py.py and add the following line to it:"
+1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.9999999882376601,0.0,semantic_antonym,whay is env on py /,"usr/bin/python2.7.3
+
+The following command will create a new file called py.py and add the following line to it:
+
+from py import py_init
+
+The py_init command will create a new file called py.py and add the following line to it:
+
+from py import py_init
+
+The py_init command will create a new file called py.py and add the following line to it:
+
+from py import py_init
+
+The py_init command will create a new file called py.py and add the following line to it:
+
+from py import py_init
+
+The py_init command will create a new file called py.py and add the following line to it:
+
+from py import py_init
+
+The py_init command will create a new file called py.py and add the following line to it:
+
+from py import py_init
+
+The py_init command will create a new file called py.py and add the following line to it:
+
+from py import py_init
+
+The py_init command will create a new file called py.py and add the following line to it:
+
+from py import py_init
+
+The py_init command will create a new file called py.py and add the following line to it:
+
+from py import py_init
+
+The py_init command will create a new file called py.py and add the following line to it:
+
+from py import py_init
+
+The py_init command will create a new file called py.py and add the following line to it:
+
+from py import py_init
+
+The py_init command will create a new file called py.py and add the following line to it:
+
+from py import py_init
+
+The py_init command will create a new file called py.py and add the following line to it:
+
+from py import py_init
+
+The py_init command will create a new file called py.py and add the following line to it:
+
+from py import py_init
+
+The py_init command will create a new file called py.py and add the following line to it:
+
+from py import py_init
+
+The py_init command will create a new file called py.py and add the following line to it:"

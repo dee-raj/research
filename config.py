@@ -1,3 +1,16 @@
+"""
+Legacy configuration bridge.
+
+This module maintains backward compatibility with the original config.py
+by re-exporting settings from the new src.config module.
+
+For new code, prefer importing from src.config.settings directly.
+"""
+
+# ---------------------------------------------------------------------------
+# Legacy dict-style exports (for backward compatibility with app.py, etc.)
+# ---------------------------------------------------------------------------
+
 MODEL_CONFIG = {
     "model_name": "google/flan-t5-base",
     "do_sample": False,

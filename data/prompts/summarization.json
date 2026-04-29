@@ -1,0 +1,34 @@
+{
+    "summarization": [
+        {
+            "id": "sum_01",
+            "prompt": "Summarize the key principles of object-oriented programming",
+            "difficulty": "medium",
+            "domain": "computer_science"
+        },
+        {
+            "id": "sum_02",
+            "prompt": "Provide a brief summary of the history of artificial intelligence",
+            "difficulty": "medium",
+            "domain": "general_ai"
+        },
+        {
+            "id": "sum_03",
+            "prompt": "Summarize the differences between SQL and NoSQL databases",
+            "difficulty": "medium",
+            "domain": "databases"
+        },
+        {
+            "id": "sum_04",
+            "prompt": "Give a concise overview of cloud computing benefits",
+            "difficulty": "easy",
+            "domain": "cloud"
+        },
+        {
+            "id": "sum_05",
+            "prompt": "Summarize how the internet works in simple terms",
+            "difficulty": "easy",
+            "domain": "networking"
+        }
+    ]
+}

@@ -1,0 +1,74 @@
+{
+    "question_answering": [
+        {
+            "id": "qa_01",
+            "prompt": "Explain what machine learning is to a five year old",
+            "difficulty": "easy",
+            "domain": "general_ai",
+            "expected_length": "short"
+        },
+        {
+            "id": "qa_02",
+            "prompt": "Why is prompt sensitivity important in AI?",
+            "difficulty": "medium",
+            "domain": "nlp",
+            "expected_length": "medium"
+        },
+        {
+            "id": "qa_03",
+            "prompt": "What is the difference between supervised and unsupervised learning?",
+            "difficulty": "medium",
+            "domain": "general_ai",
+            "expected_length": "medium"
+        },
+        {
+            "id": "qa_04",
+            "prompt": "How does a neural network learn from data?",
+            "difficulty": "medium",
+            "domain": "deep_learning",
+            "expected_length": "medium"
+        },
+        {
+            "id": "qa_05",
+            "prompt": "What are the ethical concerns in artificial intelligence?",
+            "difficulty": "hard",
+            "domain": "ethics",
+            "expected_length": "long"
+        },
+        {
+            "id": "qa_06",
+            "prompt": "Describe how transformers work in natural language processing",
+            "difficulty": "hard",
+            "domain": "nlp",
+            "expected_length": "long"
+        },
+        {
+            "id": "qa_07",
+            "prompt": "What is the role of attention mechanism in deep learning?",
+            "difficulty": "hard",
+            "domain": "deep_learning",
+            "expected_length": "medium"
+        },
+        {
+            "id": "qa_08",
+            "prompt": "Explain the concept of overfitting in machine learning",
+            "difficulty": "medium",
+            "domain": "general_ai",
+            "expected_length": "medium"
+        },
+        {
+            "id": "qa_09",
+            "prompt": "What is transfer learning and why is it useful?",
+            "difficulty": "medium",
+            "domain": "general_ai",
+            "expected_length": "medium"
+        },
+        {
+            "id": "qa_10",
+            "prompt": "How do large language models generate text?",
+            "difficulty": "hard",
+            "domain": "nlp",
+            "expected_length": "long"
+        }
+    ]
+}
