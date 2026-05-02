@@ -5,14 +5,15 @@ Pages:
   1. Home: Overview + quick launcher
   2. Experiment: Configure & run single experiments
   3. Results: Interactive charts & tables
-  4. Cross-Model: Side-by-side model comparison
-  5. Statistical: Significance tests & effect sizes
+  4. Statistical: Significance tests & effect sizes
+  5. Cross-Model Comparison: flan-t5-large vs GPT-2 side-by-side
   6. Prompt Library: Browse/manage curated prompts
 
 Usage:
     streamlit run app.py
 """
 
+from torch._inductor.config import fallback_embedding_bag_byte_unpack
 import os
 import json
 import warnings
@@ -46,11 +47,58 @@ from src.tasks.factory import create_task, list_tasks
 # Page config
 # ---------------------------------------------------------------------------
 st.set_page_config(
-    page_title="PSOS - Prompt Sensitivity Analyzer",
+    page_title="PSOS - LLM Prompt Sensitivity & Stability Analyzer",
     page_icon="🔬",
     layout="wide",
     initial_sidebar_state="expanded",
 )
+
+# Meta tags for SEO (for Hugging Face Spaces, GitHub, etc.)
+st.markdown(
+    """
+    <head>
+    <title>PSOS - Prompt Sensitivity Analyzer for LLMs</title>
+
+    <meta name="description" content="Analyze prompt sensitivity and robustness of LLMs like GPT-2 and Flan-T5 using statistical evaluation, perturbations, and NLP metrics.">
+
+    <meta name="keywords" content="LLM evaluation, prompt engineering, GPT-2, Flan-T5, NLP research, prompt robustness, AI evaluation tool">
+
+    <meta name="author" content="Dhurbaraj N. Joshi">
+
+    <meta name="robots" content="index, follow">
+
+    <!-- Open Graph (for LinkedIn, WhatsApp, etc.) -->
+    <meta property="og:title" content="PSOS - LLM Prompt Sensitivity Analyzer">
+    <meta property="og:description" content="Evaluate how robust large language models are to prompt changes using statistical analysis.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://research.dhurbarajjoshi.in">
+    <meta property="og:image" content="https://research.dhurbarajjoshi.in/preview.png">
+
+    </head>
+    """,
+    unsafe_allow_html=True,
+)
+st.markdown(
+    """
+    <script type="application/ld+json">
+    {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "PSOS - Prompt Sensitivity Analyzer",
+    "applicationCategory": "AI Research Tool",
+    "operatingSystem": "Web",
+    "description": "A research tool for analyzing prompt sensitivity and robustness in LLMs using perturbations and statistical evaluation.",
+    "author": {
+        "@type": "Person",
+        "name": "Dhurbaraj N. Joshi"
+    }
+    }
+    </script>
+    """,
+    unsafe_allow_html=True,
+)
+
+st.title("PSOS - Prompt Sensitivity & Output Stability Analyzer")
 
 # ---------------------------------------------------------------------------
 # Custom CSS
@@ -128,6 +176,7 @@ with st.sidebar:
             "🧪 Experiment",
             "📊 Results Explorer",
             "🔬 Statistical Analysis",
+            "⚔️ Cross-Model Comparison",
             "📋 Prompt Library",
         ],
         label_visibility="collapsed",
@@ -136,6 +185,8 @@ with st.sidebar:
     st.divider()
     st.caption("MSc CS Research Project")
     st.caption("Dhurbaraj N. Joshi")
+    st.caption("mail@dhurbarajjoshi.in")
+    st.divider()
 
 
 # ===================================================================
@@ -211,6 +262,59 @@ if page == "🏠 Home":
             st.dataframe(recent_df.head(10), use_container_width=True)
         except Exception:
             pass
+
+    st.divider()
+    st.subheader("What is PSOS?")
+    col1, col2 = st.columns(2)
+    with col1:
+        st.markdown(
+            """
+            PSOS (Prompt Sensitivity & Output Stability Analyzer) is a research framework for evaluating how robust large language models are to **prompt perturbations**.
+
+            ### Key Features
+            - Prompt perturbation (**lexical, syntactic, semantic, adversarial**)
+            - Evaluation metrics (**BLEU, ROUGE, METEOR, PSI**)
+            - Statistical testing (**t-test, ANOVA, effect size**)
+            - Cross-model comparison (**Flan-T5 vs GPT-2**)
+            - Prompt library for NLP tasks
+            """
+        )
+
+    with col2:
+        st.subheader("How it works?")
+        st.markdown(
+            """
+            PSOS uses a pipeline or framework to evaluate the robustness of large language models to prompt perturbations:
+
+            1. **Perturbation**: Generates variants of the input prompt
+            2. **Inference**: Runs the model with each variant
+            3. **Evaluation**: Calculates metrics to compare outputs
+            4. **Analysis**: Provides statistical tests and visualizations
+            """
+        )
+
+    st.divider()
+
+    st.subheader("Why is PSOS needed?", text_alignment="center")
+    st.markdown(
+        """
+            Large language models (LLMs) are powerful but can be sensitive to small changes in the input prompt. 
+            This can lead to inconsistent or unreliable outputs. PSOS helps identify these vulnerabilities and provides insights into how to make LLMs more robust.
+        """,
+        unsafe_allow_html=True,
+        text_alignment="justify",
+    )
+
+    # Author block
+    st.markdown(
+        """
+    <div style='display: flex; align-items: center; gap: 10px; margin-top: 60px; padding: 15px; background: rgba(100,180,200,0.2); border-radius: 10px; border: 1px solid rgba(255,255,255,0.1); align-content: center; justify-content: center'>
+        <span style='font-size: 2rem;'>🔬</span>
+        <h2 style='margin: 0; text-align: center; width: 100%'>Presented By: Dhurbaraj N. Joshi</h2>
+    </div>
+    """,
+        unsafe_allow_html=True,
+    )
 
 
 # ===================================================================
@@ -584,6 +688,383 @@ elif page == "🔬 Statistical Analysis":
 
 
 # ===================================================================
+# PAGE: CROSS-MODEL COMPARISON
+# ===================================================================
+elif page == "⚔️ Cross-Model Comparison":
+    st.markdown(
+        '<p class="main-header">Cross-Model Comparison</p>', unsafe_allow_html=True
+    )
+    st.caption(
+        "Select multiple models, run them on the same prompts, and compare output stability side-by-side."
+    )
+
+    COMPARE_PROMPTS = [
+        "Explain what machine learning is to a five year old",
+        "What is the difference between supervised and unsupervised learning?",
+    ]
+
+    available_models = list(list_available_models().keys())
+
+    with st.sidebar:
+        st.subheader("Cross-Model Settings")
+        selected_models = st.multiselect(
+            "Models to Compare",
+            options=available_models,
+            default=(
+                ["flan-t5-base", "gpt2"]
+                if "flan-t5-base" in available_models and "gpt2" in available_models
+                else available_models[:2]
+            ),
+        )
+        cm_perturbation_types = ["lexical", "syntactic", "semantic"]
+        st.info(
+            f"Total Models {len(available_models)} are available.  Select models to compare in the sidebar."
+        )
+
+    COMPARE_MODELS = selected_models
+    if len(COMPARE_MODELS) < 2:
+        st.warning("Please select at least 2 models to compare in the sidebar.")
+        st.stop()
+
+    default_prompts_str = "\n".join(COMPARE_PROMPTS)
+    prompts_input = st.text_area(
+        "Enter prompts to compare (one per line):",
+        value=default_prompts_str,
+        height=100,
+    )
+
+    prompts_to_run = [p.strip() for p in prompts_input.split("\n") if p.strip()]
+
+    if not prompts_to_run:
+        st.warning("Please enter at least one prompt.")
+        st.stop()
+
+    st.info(
+        f"**Models:** {', '.join(COMPARE_MODELS)}  ·  **Total Prompts:** {len(prompts_to_run)}"
+    )
+
+    def _color_cells(val):
+        """Green-tint for high scores, red-tint for low."""
+        try:
+            v = float(val)
+            if v >= 0.7:
+                return "background-color: rgba(46,204,113,0.25)"
+            elif v <= 0.3:
+                return "background-color: rgba(231,76,60,0.20)"
+        except (ValueError, TypeError):
+            pass
+        return ""
+
+    if st.button(
+        "Run Cross-Model Comparison",
+        type="primary",
+        use_container_width=True,
+        help="Run multiple models on the same prompts and compare output stability side-by-side.",
+    ):
+        import matplotlib.pyplot as plt
+
+        all_model_dfs = {}
+        progress = st.progress(0, "Initializing...")
+
+        with st.expander("Execution Logs", expanded=True):
+            log_container = st.empty()
+            log_text = ""
+
+            for m_idx, model_key in enumerate(COMPARE_MODELS):
+                progress.progress(
+                    int((m_idx / len(COMPARE_MODELS)) * 80),
+                    f"Running {model_key}...",
+                )
+
+                runner = get_model_runner_cached(model_key)
+                runner.load_model()
+                ev = get_evaluator_cached()
+                pm = PerturbationManager(PERTURBATION_CONFIG)
+
+                prompt_dfs = []
+                for p_idx, prompt in enumerate(prompts_to_run):
+                    log_text += f"⏳ **[{model_key}]** Processing prompt {p_idx+1}/{len(prompts_to_run)}: _{prompt[:50]}..._\n\n"
+                    log_container.markdown(log_text)
+
+                    variants = pm.generate_variants(prompt, cm_perturbation_types)
+                    log_text += f"&nbsp;&nbsp;&nbsp;&nbsp;↳ Generated {len(variants)} perturbed variants. Running inference...\n\n"
+                    log_container.markdown(log_text)
+
+                    results = runner.run_variants(variants)
+                    df_eval = ev.evaluate_all_variants(results)
+                    df_eval["base_prompt"] = prompt[:50]
+                    prompt_dfs.append(df_eval)
+
+                combined = pd.concat(prompt_dfs, ignore_index=True)
+                all_model_dfs[model_key] = combined
+                log_text += f"✅ **[{model_key}]** Complete. Total evaluations: {len(combined)}\n\n---\n\n"
+                log_container.markdown(log_text)
+
+        progress.progress(85, "Building comparison...")
+
+        # ---- Aggregate per-model mean metrics ----
+        KEY_METRICS = [
+            "bleu",
+            "rouge-1",
+            "rouge-l",
+            "cosine_similarity",
+            "edit_distance",
+        ]
+        summary_rows = []
+        for model_key, mdf in all_model_dfs.items():
+            avail = [m for m in KEY_METRICS if m in mdf.columns]
+            row = {"Model": model_key}
+            for metric in avail:
+                vals = mdf.loc[mdf["variant_type"] != "original", metric].dropna()
+                row[metric] = round(float(vals.mean()), 4) if len(vals) else 0.0
+            summary_rows.append(row)
+
+        summary_df = pd.DataFrame(summary_rows).set_index("Model")
+
+        # ---- 1. Comparison Table ----
+        st.subheader("📋 Comparison Table")
+
+        st.dataframe(
+            summary_df.style.map(_color_cells).format("{:.4f}"),
+            use_container_width=True,
+        )
+
+        # ---- 2. Grouped Bar Chart ----
+        st.subheader("📊 Metric Comparison Chart")
+        avail_metrics = [m for m in KEY_METRICS if m in summary_df.columns]
+
+        fig, ax = plt.subplots(figsize=(10, 5))
+        x = np.arange(len(avail_metrics))
+        width = 0.35
+        import matplotlib.cm as cm
+
+        colors_map = cm.get_cmap("tab10", len(COMPARE_MODELS))
+        model_colors = [colors_map(i) for i in range(len(COMPARE_MODELS))]
+
+        for i, model_key in enumerate(COMPARE_MODELS):
+            if model_key in summary_df.index:
+                vals = [summary_df.loc[model_key, m] for m in avail_metrics]
+                bars = ax.bar(
+                    x + i * width,
+                    vals,
+                    width,
+                    label=model_key,
+                    color=model_colors[i],
+                    alpha=0.88,
+                    edgecolor="black",
+                    linewidth=0.5,
+                )
+                for bar, v in zip(bars, vals):
+                    ax.text(
+                        bar.get_x() + bar.get_width() / 2,
+                        bar.get_height() + 0.015,
+                        f"{v:.2f}",
+                        ha="center",
+                        va="bottom",
+                        fontsize=8,
+                        fontweight="bold",
+                    )
+
+        ax.set_xticks(x + width / 2)
+        ax.set_xticklabels(
+            [m.replace("_", " ").title() for m in avail_metrics], fontsize=9
+        )
+        ax.set_ylabel("Mean Score (across perturbed variants)")
+        ax.set_ylim(0, 1.15)
+        ax.set_title(
+            f"{' vs '.join(COMPARE_MODELS)} — Average Stability Metrics",
+            fontweight="bold",
+            fontsize=12,
+        )
+        ax.legend(loc="upper right")
+        ax.spines["top"].set_visible(False)
+        ax.spines["right"].set_visible(False)
+        plt.tight_layout()
+        st.pyplot(fig)
+        plt.close()
+
+        # Save chart to outputs
+        os.makedirs("outputs", exist_ok=True)
+        fig2, ax2 = plt.subplots(figsize=(10, 5))
+        for i, model_key in enumerate(COMPARE_MODELS):
+            if model_key in summary_df.index:
+                vals = [summary_df.loc[model_key, m] for m in avail_metrics]
+                ax2.bar(
+                    x + i * width,
+                    vals,
+                    width,
+                    label=model_key,
+                    color=model_colors[i],
+                    alpha=0.88,
+                    edgecolor="black",
+                    linewidth=0.5,
+                )
+        ax2.set_xticks(x + width / 2)
+        ax2.set_xticklabels(
+            [m.replace("_", " ").title() for m in avail_metrics], fontsize=9
+        )
+        ax2.set_ylabel("Mean Score")
+        ax2.set_ylim(0, 1.15)
+        ax2.set_title(
+            f"{' vs '.join(COMPARE_MODELS)} — Average Stability Metrics",
+            fontweight="bold",
+        )
+        ax2.legend()
+        ax2.spines["top"].set_visible(False)
+        ax2.spines["right"].set_visible(False)
+        plt.tight_layout()
+        fig2.savefig("outputs/cross_model_comparison.png", dpi=150, bbox_inches="tight")
+        plt.close(fig2)
+
+        # ---- 3. Auto-generated Analysis (3–4 lines) ----
+        st.subheader("🔍 Analysis")
+
+        # Compute per-model overall mean
+        model_means = {}
+        for model_key in COMPARE_MODELS:
+            if model_key in summary_df.index:
+                model_means[model_key] = summary_df.loc[model_key].mean()
+
+        best_model = (
+            max(model_means, key=model_means.get) if model_means else COMPARE_MODELS[0]
+        )
+        worst_model = (
+            min(model_means, key=model_means.get) if model_means else COMPARE_MODELS[1]
+        )
+        diff = abs(model_means.get(best_model, 0) - model_means.get(worst_model, 0))
+
+        # Find which metric has the biggest gap
+        max_gap_metric = ""
+        max_gap = 0.0
+        for m in avail_metrics:
+            if all(mk in summary_df.index for mk in COMPARE_MODELS):
+                gap = abs(
+                    summary_df.loc[COMPARE_MODELS[0], m]
+                    - summary_df.loc[COMPARE_MODELS[1], m]
+                )
+                if gap > max_gap:
+                    max_gap = gap
+                    max_gap_metric = m
+
+        analysis_lines = [
+            f"**{best_model}** achieves a higher overall mean stability score "
+            f"({model_means.get(best_model, 0):.4f}) compared to **{worst_model}** "
+            f"({model_means.get(worst_model, 0):.4f}), a difference of {diff:.4f}.",
+            f"The largest per-metric gap is in **{max_gap_metric.replace('_', ' ')}** "
+            f"(Δ = {max_gap:.4f}), indicating that the two architectures diverge most "
+            f"on this dimension of output consistency.",
+            f"Different architectures (e.g., seq2seq vs causal) and training methods "
+            f"(instruction-tuned vs foundational) typically produce varying degrees of "
+            f"determinism, which is reflected in the stability spread above.",
+            f"These results suggest that **architecture type and instruction tuning** are "
+            f"significant factors in prompt sensitivity, consistent with the findings in "
+            f"§5.1 of the PSOS paper.",
+        ]
+
+        for line in analysis_lines:
+            st.markdown(f"- {line}")
+
+        progress.progress(100, "Done!")
+
+        # Store in session for other pages
+        st.session_state["cross_model_summary"] = summary_df
+        st.session_state["cross_model_details"] = all_model_dfs
+        st.session_state["cross_model_analysis"] = analysis_lines
+
+        # Save to filesystem for persistence
+        os.makedirs("outputs", exist_ok=True)
+        summary_df.to_csv("outputs/cross_model_comparison.csv")
+        with open("outputs/cross_model_analysis.json", "w") as f:
+            json.dump(analysis_lines, f)
+
+        # Download buttons
+        st.divider()
+        dl_col1, dl_col2 = st.columns(2)
+        with dl_col1:
+            st.download_button(
+                "Download Comparison CSV",
+                summary_df.to_csv(),
+                "cross_model_comparison.csv",
+                "text/csv",
+            )
+        with dl_col2:
+            if os.path.exists("outputs/cross_model_comparison.png"):
+                with open("outputs/cross_model_comparison.png", "rb") as img_f:
+                    st.download_button(
+                        "Download Chart (PNG)",
+                        img_f.read(),
+                        "cross_model_comparison.png",
+                        "image/png",
+                    )
+
+    # Show cached results if available
+    elif "cross_model_summary" in st.session_state or os.path.exists(
+        "outputs/cross_model_comparison.csv"
+    ):
+        import matplotlib.pyplot as plt
+
+        if "cross_model_summary" not in st.session_state:
+            try:
+                st.session_state["cross_model_summary"] = pd.read_csv(
+                    "outputs/cross_model_comparison.csv"
+                ).set_index("Model")
+                if os.path.exists("outputs/cross_model_analysis.json"):
+                    with open("outputs/cross_model_analysis.json", "r") as f:
+                        st.session_state["cross_model_analysis"] = json.load(f)
+            except Exception:
+                pass
+
+        if "cross_model_summary" in st.session_state:
+            summary_df = st.session_state["cross_model_summary"]
+            KEY_METRICS = [
+                "bleu",
+                "rouge-1",
+                "rouge-l",
+                "cosine_similarity",
+                "edit_distance",
+                "psi",
+            ]
+            avail_metrics = [m for m in KEY_METRICS if m in summary_df.columns]
+
+            st.subheader("📋 Comparison Table (cached)")
+            st.dataframe(
+                summary_df.style.map(_color_cells).format("{:.4f}"),
+                use_container_width=True,
+            )
+
+            st.subheader("📊 Metric Comparison Chart (cached)")
+            if os.path.exists("outputs/cross_model_comparison.png"):
+                st.image("outputs/cross_model_comparison.png", use_container_width=True)
+
+            if "cross_model_analysis" in st.session_state:
+                st.subheader("🔍 Analysis (cached)")
+                for line in st.session_state["cross_model_analysis"]:
+                    st.markdown(f"- {line}")
+
+            # Download buttons
+            st.divider()
+            dl_col1, dl_col2 = st.columns(2)
+            with dl_col1:
+                st.download_button(
+                    "Download Comparison CSV",
+                    summary_df.to_csv(),
+                    "cross_model_comparison.csv",
+                    "text/csv",
+                    key="dl_csv_cached",
+                )
+            with dl_col2:
+                if os.path.exists("outputs/cross_model_comparison.png"):
+                    with open("outputs/cross_model_comparison.png", "rb") as img_f:
+                        st.download_button(
+                            "Download Chart (PNG)",
+                            img_f.read(),
+                            "cross_model_comparison.png",
+                            "image/png",
+                            key="dl_png_cached",
+                        )
+
+
+# ===================================================================
 # PAGE: PROMPT LIBRARY
 # ===================================================================
 elif page == "📋 Prompt Library":
@@ -600,9 +1081,9 @@ elif page == "📋 Prompt Library":
             for i, p in enumerate(prompts, 1):
                 col1, col2 = st.columns([5, 1])
                 with col1:
-                    st.text(f"{i}. {p}")
+                    st.code(f"{i}. {p}", language="text")
                 with col2:
-                    if st.button("Use", key=f"use_{task_name}_{i}"):
+                    if st.button("Copy and Use", key=f"use_{task_name}_{i}"):
                         st.session_state["prompt_input"] = p
                         st.toast(
                             f"Prompt copied! Switch to Experiment page.", icon="✅"

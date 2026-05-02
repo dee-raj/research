@@ -25,6 +25,7 @@ from typing import List, Dict, Optional
 
 try:
     from dotenv import load_dotenv
+
     load_dotenv()
 except ImportError:
     pass
@@ -55,6 +56,7 @@ from config import MODEL_CONFIG, PERTURBATION_CONFIG, EMBEDDING_CONFIG
 # ──────────────────────────────────────────────────────────────────────────────
 # Legacy mode (backward compatible)
 # ──────────────────────────────────────────────────────────────────────────────
+
 
 def run_experiment(
     prompt: str,
@@ -146,6 +148,7 @@ def run_experiment(
 # Pipeline mode (multi-prompt)
 # ──────────────────────────────────────────────────────────────────────────────
 
+
 def run_pipeline_experiment(
     prompts: List[str],
     experiment_name: str = "default",
@@ -193,9 +196,12 @@ def run_pipeline_experiment(
     # Run advanced stats on combined results
     if len(result_df) > 2:
         adv = ev.run_advanced_analysis(result_df)
-        with open(os.path.join(output_dir, "advanced_statistical_analysis.json"), "w") as f:
+        with open(
+            os.path.join(output_dir, "advanced_statistical_analysis.json"), "w"
+        ) as f:
             json.dump(adv, f, indent=2, default=str)
         from src.evaluation.advanced_stats import AdvancedStatisticalAnalyzer
+
         AdvancedStatisticalAnalyzer().print_report(adv)
 
     return result
@@ -204,6 +210,7 @@ def run_pipeline_experiment(
 # ──────────────────────────────────────────────────────────────────────────────
 # Multi-model comparison mode
 # ──────────────────────────────────────────────────────────────────────────────
+
 
 def run_model_comparison(
     prompts: List[str],
@@ -275,9 +282,15 @@ def _save_comparison_summary(
     summary = {}
     for model_key, result in results.items():
         summary[model_key] = {
-            "overall_stability": result.aggregate_statistics.get("overall_stability_score", 0),
-            "per_metric_stability": result.aggregate_statistics.get("average_stability", {}),
-            "total_variants": result.aggregate_statistics.get("total_variants_evaluated", 0),
+            "overall_stability": result.aggregate_statistics.get(
+                "overall_stability_score", 0
+            ),
+            "per_metric_stability": result.aggregate_statistics.get(
+                "average_stability", {}
+            ),
+            "total_variants": result.aggregate_statistics.get(
+                "total_variants_evaluated", 0
+            ),
             "duration_seconds": getattr(result, "total_duration_seconds", 0.0),
         }
 
@@ -291,6 +304,7 @@ def _save_comparison_summary(
 # ──────────────────────────────────────────────────────────────────────────────
 # Multi-Run & Batch modes (Phase 5)
 # ──────────────────────────────────────────────────────────────────────────────
+
 
 def _create_pipeline(model_key: str, model_config: Optional[Dict] = None) -> Pipeline:
     """Helper to create a configured pipeline for a specific model."""
@@ -315,18 +329,18 @@ def run_multirun_experiment(
     """Run an experiment multiple times with different seeds."""
     pipeline = _create_pipeline(model_key)
     runner = MultiRunRunner(pipeline, n_runs=n_runs)
-    
+
     experiment = Experiment(
         name=experiment_name,
         prompts=prompts,
         model_key=model_key,
         n_runs=n_runs,
     )
-    
+
     result = runner.run(experiment)
     saved_path = result.save(output_dir)
     print(f"\nMulti-run experiment saved to: {saved_path}")
-    
+
     df_summary = result.to_summary_dataframe()
     df_summary.to_csv(os.path.join(output_dir, "multirun_summary.csv"), index=False)
     print(f"\n{df_summary.to_string(index=False)}")
@@ -343,11 +357,11 @@ def run_batch_experiments(
         pipeline_factory=_create_pipeline,
         output_dir=output_dir,
     )
-    
+
     for task_name in tasks:
         task = create_task(task_name)
         prompts = task.get_base_prompts()[:2]  # Limit for demo purposes
-        
+
         for model in models:
             exp = Experiment(
                 name=f"{task_name}_{model}",
@@ -356,13 +370,14 @@ def run_batch_experiments(
                 task=task_name,
             )
             batch.add_experiment(exp, n_runs=n_runs)
-            
+
     batch.run_all()
 
 
 # ──────────────────────────────────────────────────────────────────────────────
 # CLI argument parser
 # ──────────────────────────────────────────────────────────────────────────────
+
 
 def parse_args():
     parser = argparse.ArgumentParser(
@@ -385,26 +400,49 @@ Examples:
         default="legacy",
         help="Execution mode",
     )
-    parser.add_argument("--prompt", type=str, default=None, help="Single prompt (legacy mode)")
-    parser.add_argument("--prompts", nargs="+", type=str, default=None, help="Multiple prompts")
-    parser.add_argument("--config", type=str, default=None, help="Experiment config JSON file")
-    parser.add_argument("--name", type=str, default="default_experiment", help="Experiment name")
-    parser.add_argument("--output-dir", type=str, default="outputs", help="Output directory")
-    parser.add_argument("--n-runs", type=int, default=3, help="Number of runs for multirun mode")
     parser.add_argument(
-        "--model", type=str, default="flan-t5-base",
+        "--prompt", type=str, default=None, help="Single prompt (legacy mode)"
+    )
+    parser.add_argument(
+        "--prompts", nargs="+", type=str, default=None, help="Multiple prompts"
+    )
+    parser.add_argument(
+        "--config", type=str, default=None, help="Experiment config JSON file"
+    )
+    parser.add_argument(
+        "--name", type=str, default="default_experiment", help="Experiment name"
+    )
+    parser.add_argument(
+        "--output-dir", type=str, default="outputs", help="Output directory"
+    )
+    parser.add_argument(
+        "--n-runs", type=int, default=3, help="Number of runs for multirun mode"
+    )
+    parser.add_argument(
+        "--model",
+        type=str,
+        default="flan-t5-base",
         help="Model key for pipeline mode (e.g., flan-t5-base, gpt2)",
     )
     parser.add_argument(
-        "--models", nargs="+", type=str, default=None,
+        "--models",
+        nargs="+",
+        type=str,
+        default=None,
         help="Models for comparison mode (e.g., flan-t5-base gpt2)",
     )
     parser.add_argument(
-        "--task", type=str, default="question_answering",
+        "--task",
+        type=str,
+        default="question_answering",
         help="NLP task (question_answering, summarization, code_generation, sentiment_analysis)",
     )
-    parser.add_argument("--list-models", action="store_true", help="List available models")
-    parser.add_argument("--list-tasks", action="store_true", help="List available tasks")
+    parser.add_argument(
+        "--list-models", action="store_true", help="List available models"
+    )
+    parser.add_argument(
+        "--list-tasks", action="store_true", help="List available tasks"
+    )
     return parser.parse_args()
 
 
@@ -431,7 +469,9 @@ if __name__ == "__main__":
     # Config file mode
     if args.config:
         exp_config = ExperimentConfig.load(args.config)
-        prompts = exp_config.prompts or DEFAULT_PROMPTS.get("question_answering", [])[:2]
+        prompts = (
+            exp_config.prompts or DEFAULT_PROMPTS.get("question_answering", [])[:2]
+        )
         run_pipeline_experiment(
             prompts=prompts,
             experiment_name=exp_config.name,
@@ -476,7 +516,11 @@ if __name__ == "__main__":
     # Batch mode
     elif args.mode == "batch":
         models = args.models or ["flan-t5-small", "gpt2"]
-        tasks = [args.task] if args.task != "question_answering" else ["question_answering", "summarization"]
+        tasks = (
+            [args.task]
+            if args.task != "question_answering"
+            else ["question_answering", "summarization"]
+        )
         run_batch_experiments(
             tasks=tasks,
             models=models,
@@ -487,7 +531,8 @@ if __name__ == "__main__":
     # Legacy mode
     else:
         test_prompts = (
-            [args.prompt] if args.prompt
+            [args.prompt]
+            if args.prompt
             else ["Explain what machine learning is to a five year old"]
         )
         for prompt in test_prompts:
